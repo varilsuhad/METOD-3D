@@ -716,7 +716,7 @@ iszerov2=length(find(klerv2<0));  %all non-phi terms
         iy1(sayac1+1:sayac1+7056)=cc(:);
         iv1a(sayac1+1:sayac1+7056)=RR(:);
         iv1b(sayac1+1:sayac1+7056)=FF(:);
-        sayac1=sayac1+3600;
+        sayac1=sayac1+7056;
     else
         nke=find(klerv2>0); % these will remain
         rr=repmat(klerv2(nke)',[1 length(nke)]); %row indices
