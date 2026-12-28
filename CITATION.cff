@@ -1,30 +1,31 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as follows:"
-
+message: "If you use this software, please cite the paper below."
+type: software
+title: "METOD-3D: 3D magnetotelluric forward modeling on unstructured meshes with higher-order vector basis functions"
+version: 2.0.0
+date-released: 2026-12-28
 authors:
-
-* family-names: "Varılsüha"
-  given-names: "Deniz"
-
-title: "METOD-3D: 3D Magnetotelluric Forward Modeling on Unstructured Meshes with Higher-Order Vector Basis Functions and Multi-GPU Acceleration"
-
-version: "1.0.0"
-
-date-released: 2026-04-08
-
+  - family-names: "Varılsüha"
+    given-names: "Deniz"
+    orcid: "https://orcid.org/0000-0003-0714-9548"
 repository-code: "https://github.com/varilsuhad/METOD-3D"
-
-abstract: >
-Research-oriented software for 3D magnetotelluric forward modeling
-using unstructured tetrahedral meshes and hierarchical curl-conforming
-vector basis functions, with support for multi-GPU direct solvers.
-
-keywords:
-
-* magnetotellurics
-* finite element method
-* unstructured mesh
-* Nedelec elements
-* GPU computing
-
 license: MIT
+keywords:
+  - magnetotellurics
+  - finite element method
+  - unstructured mesh
+  - Nedelec elements
+  - GPU computing
+preferred-citation:
+  type: article
+  title: "3D Magnetotelluric Forward Modeling on Unstructured Meshes: The Interplay of Polynomial Order, Mesh Resolution, and Multi-GPU Acceleration"
+  authors:
+    - family-names: "Varılsüha"
+      given-names: "Deniz"
+      orcid: "https://orcid.org/0000-0003-0714-9548"
+    - family-names: "Özyıldırım"
+      given-names: "Özcan"
+      orcid: "https://orcid.org/0000-0002-4983-1994"
+  journal: "Computers & Geosciences"
+  status: submitted
+  year: 2026
