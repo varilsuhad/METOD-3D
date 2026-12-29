@@ -18,7 +18,7 @@ It contains the meshes, the reference solutions, the scripts of the numerical ex
 
 | Folder | Content |
 |---|---|
-| `DTM1/` | one script for each order: mixed first to fourth, full first to third |
+| `DTM1/` | one script for each order: mixed and full, first to fourth |
 | `sphere/` | one script for each mixed order, and `sphere_coarse_meshes.m` (first against second order on the coarser meshes) |
 | `others/` | the finite element code: edge and face numbering, element matrices of each order, basis functions, responses at the receivers, wRMS |
 | `solver/` | `solve_system.m`, the two MEX files and their sources |
@@ -64,16 +64,17 @@ Values you should get:
 | `dtm1_mixed_third_order` | 921,882 | 13.4 | 0.0503 |
 | `dtm1_full_third_order` | 1,229,176 | 26.1 (2 GPUs) | 0.0433 |
 | `dtm1_mixed_fourth_order` | 2,026,904 | 54.2 (4 GPUs) | 0.0432 |
+| `dtm1_full_fourth_order` | 2,533,630 | 89.9 (5 GPUs) | 0.0404 |
 | `sphere_mixed_first_order` | 936,962 | 14.0 | 0.142 |
 | `sphere_mixed_second_order` | 934,008 | 14.8 | 0.020 |
 | `sphere_mixed_third_order` | 937,497 | 15.9 | 0.029 |
 | `sphere_mixed_fourth_order` | 934,836 | 15.1 | 0.022 |
 
-The unknowns and the wRMS values are those of the paper. The memory values belong to the runs in `results/` and differ from the paper by a few percent. The solution times will also be different on another computer. The mixed fourth order of DTM1 needs four 24 GB cards here. In the paper it was factorized on three (47 GB), because the matrix was ordered with another library.
+The unknowns and the wRMS values are those of the paper. The memory values belong to the runs in `results/` and differ from the paper by a few percent. The solution times will also be different on another computer. The mixed fourth order of DTM1 needs four 24 GB cards here. In the paper it was factorized on three (47 GB), because the matrix was ordered with another library. The full fourth order needs five, and one of them is almost full (22.9 of 24 GB).
 
-The element matrices of the mixed fourth order are integrated numerically, which takes 10 to 25 minutes on DTM1. The DTM1 systems up to the mixed third order and all sphere systems fit on one 24 GB card. The CPU solver can be used instead if there is enough memory. The impedances of the two solvers agree to a relative difference of about 1e-5.
+The element matrices of the fourth order are integrated numerically, which takes 10 to 30 minutes on DTM1. The DTM1 systems up to the mixed third order and all sphere systems fit on one 24 GB card. The CPU solver can be used instead if there is enough memory. The impedances of the two solvers agree to a relative difference of about 1e-5.
 
-The full fourth order and the condition numbers of the paper are not included.
+The condition numbers of the paper are not included.
 
 ## Figures
 
@@ -95,9 +96,13 @@ The numbers in Tables 2 and 3 of the paper come from the scripts in `DTM1/`, tho
 
 The total electric field is computed for the time dependence exp(+iωt). The matrix is `A = R1 + 1i*w*mu*M1`, where `R1` is the double-curl matrix and `M1` is the mass matrix multiplied by the conductivity. They are assembled once and used for all frequencies. The tangential electric field is given on the boundary of the box, and the two columns of `sag` are the two source polarizations.
 
-`others/build_tet_topology_maps.m` numbers the edges and faces of the mesh. Each order has its own assembly function (`first_mixed_order_fun.m` to `fourth_mixed_order_fun.m`, `first_full_order_fun.m` to `third_full_order_fun.m`), and the order of the unknowns is written in its header. The fourth-order volume functions follow Ingelström (2006). `others/station_response.m` gives the impedance, tipper, apparent resistivity and phase. It averages E and H over the ground-surface triangles around the receiver. The wRMS is computed with an error of 5% of the largest impedance element of each receiver and frequency.
+`others/build_tet_topology_maps.m` numbers the edges and faces of the mesh. Each order has its own assembly function (`first_mixed_order_fun.m` to `fourth_mixed_order_fun.m`, `first_full_order_fun.m` to `fourth_full_order_fun.m`), and the order of the unknowns is written in its header. The fourth-order volume functions and the additional functions of the full fourth order follow Ingelström (2006). `others/station_response.m` gives the impedance, tipper, apparent resistivity and phase. It averages E and H over the ground-surface triangles around the receiver. The wRMS is computed with an error of 5% of the largest impedance element of each receiver and frequency.
 
 The meshes use x east, y north and z up. The impedances in `results/` are in these axes, computed with H = curl(E)/(iωμ), which has the opposite sign of H for exp(+iωt). `data/README.txt` gives the conversion to x north, y east and z down.
+
+## Changes in version 2.1.0
+
+- The full fourth order was added for DTM1 (`dtm1_full_fourth_order.m`, `fourth_full_order_fun.m`).
 
 ## Changes in version 2.0.0
 

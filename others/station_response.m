@@ -3,7 +3,7 @@ function [Z,T,roa,faz] = station_response(order,node,eleman,EL,rho,recv,totkenar
 % E and H are evaluated at the centroids of the ground-surface triangles that touch the
 % station node, with the basis functions of the ground cell below each triangle, and are
 % averaged with the triangle areas.
-% order : 'mixed1'...'mixed4' or 'full1'...'full3'
+% order : 'mixed1'...'mixed4' or 'full1'...'full4'
 % node (3xNn), eleman (4xNe, sorted), EL, totkenar, totyuzey : as in the assembly
 % rho   : resistivity of the cells (air > 1e6), recv(:,1:3) : station coordinates
 % x     : solution for the two polarizations (Nx2), f : frequency (Hz)

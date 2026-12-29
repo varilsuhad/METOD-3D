@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite the paper below."
 type: software
 title: "METOD-3D: 3D magnetotelluric forward modeling on unstructured meshes with higher-order vector basis functions"
-version: 2.0.0
-date-released: 2026-12-28
+version: 2.1.0
+date-released: 2026-12-29
 authors:
   - family-names: "Varılsüha"
     given-names: "Deniz"
